@@ -1,1 +1,11 @@
-
+name: Load Test
+on: workflow_dispatch
+jobs:
+  loadtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Locust
+        run: pip install locust
+      - name: Run test
+        run: locust -f locustfile.py --host=https://cravesdesserthus.com --headless -u 200 -r 20 --run-time 2m
